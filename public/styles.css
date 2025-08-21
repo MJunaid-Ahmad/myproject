@@ -1,0 +1,37 @@
+:root { --bg:#0b1020; --panel:#131a33; --text:#e7ebff; --muted:#9aa3c7; --accent:#5b8cff; --accent2:#3ce0c4; --danger:#ff6470; }
+* { box-sizing: border-box; }
+html, body { height: 100%; }
+body { margin:0; font-family: Inter, system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif; background: linear-gradient(135deg, #0b1020, #121c3c 60%, #0e1c2f); color: var(--text); }
+
+#app { max-width: 920px; margin: 0 auto; padding: 24px; }
+h1 { font-size: 28px; margin: 8px 0 16px; }
+label { display:block; margin: 8px 0 6px; color: var(--muted); font-size: 14px; }
+input { width: 100%; padding: 12px 14px; background: #0e1530; border: 1px solid #1f2b57; color: var(--text); border-radius: 10px; outline: none; transition: border .2s; }
+input:focus { border-color: var(--accent); }
+button { padding: 10px 16px; border-radius: 10px; background: var(--accent); border: none; color: white; font-weight: 600; cursor: pointer; }
+button.link { background: transparent; color: var(--muted); border: 1px solid transparent; }
+button.link:hover { color: var(--text); }
+.hidden { display: none; }
+.error { color: var(--danger); margin-top: 10px; min-height: 20px; }
+.hint { color: var(--muted); font-size: 12px; margin-top: 6px; }
+
+#auth, #chat { background: rgba(255,255,255,0.02); border: 1px solid rgba(90,110,200,0.25); padding: 16px; border-radius: 16px; box-shadow: 0 10px 30px rgba(0,0,0,0.25); }
+
+.topbar { display:flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 10px; }
+.topbar .me { font-size: 14px; color: var(--muted); margin-bottom: 6px; }
+
+.messages { list-style:none; margin:0; padding: 0; height: 50vh; overflow-y: auto; border: 1px solid rgba(90,110,200,0.2); border-radius: 12px; background: #0c1328; }
+.messages li { padding: 8px 12px; display:flex; }
+.messages .bubble { max-width: 70%; padding: 10px 12px; border-radius: 14px; }
+.messages .me { justify-content: flex-end; }
+.messages .me .bubble { background: linear-gradient(135deg, var(--accent), var(--accent2)); color: #07131c; }
+.messages .other .bubble { background: #111a3a; border: 1px solid #1f2b57; }
+.messages .meta { font-size: 11px; color: var(--muted); margin-top: 4px; }
+
+.composer { display:flex; gap: 8px; margin-top: 10px; }
+
+@media (max-width: 640px) {
+  #app { padding: 12px; }
+  .messages .bubble { max-width: 85%; }
+}
+
